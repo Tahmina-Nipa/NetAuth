@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | NetAuth Manager Pro</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="page-wrap">
+  <div class="panel">
+    <h2>Connected Devices</h2>
+    <form action="/add" method="post" class="device-form">
+      <input name="name" placeholder="Device Name">
+      <input name="ip" placeholder="IP Address">
+      <input name="mac" placeholder="MAC Address">
+      <button class="btn primary">Add Device</button>
+    </form>
+
+    <div class="device-list">
+      <div class="device-item" th:each="d : ${devices}">
+        <strong th:text="${d.name}"></strong>
+        <span th:text="${d.ip}"></span>
+      </div>
+    </div>
+
+    <a class="btn" href="/">Back Home</a>
+  </div>
+</div>
+</body>
+</html>
